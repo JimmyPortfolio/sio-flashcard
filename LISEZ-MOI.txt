@@ -1,0 +1,23 @@
+# SIO FLASH — version privée installable sur iPhone
+
+## Ce que contient cette version
+- Interface mobile adaptée à l'iPhone, thèmes sombre et clair.
+- 7 matières BTS SIO avec un premier jeu de flashcards.
+- Révision recto/verso, mélange aléatoire, « Je connais » / « À revoir ».
+- Favoris, création de matières et de cartes.
+- Statistiques, export et import de sauvegarde.
+- Fonctionnement hors ligne après le premier chargement, si hébergé en HTTPS.
+- Données stockées dans le stockage local du navigateur ; aucun compte ni serveur de données.
+
+## Installation sur iPhone
+1. Héberge le contenu de ce dossier sur un hébergeur statique HTTPS privé ou à accès protégé.
+2. Ouvre l'adresse du site dans Safari sur ton iPhone.
+3. Appuie sur Partager (carré avec flèche vers le haut).
+4. Choisis « Sur l'écran d'accueil » puis « Ajouter ».
+5. Lance SIO FLASH depuis sa nouvelle icône.
+
+## Important : confidentialité
+Le site n'est pas publié sur l'App Store. Pour qu'il soit réellement privé sur Internet, active une protection d'accès chez l'hébergeur (ou héberge-le sur un espace privé). Le PIN intégré protège l'interface, mais ne remplace pas une authentification côté hébergeur : les données restent locales au navigateur et ne sont pas chiffrées. Ne mets pas de données sensibles dans les cartes. Fais régulièrement une exportation de sauvegarde.
+
+## Limite
+Le service worker et l'installation PWA exigent une origine HTTPS (ou localhost). Ouvrir directement index.html depuis Fichiers ne suffit pas pour l'installation hors ligne.

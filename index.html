@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101225">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SIO FLASH">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>SIO FLASH</title>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-card">
+      <div class="brand-mark">SF</div>
+      <p class="eyebrow">ESPACE PERSONNEL</p>
+      <h1>SIO FLASH</h1>
+      <p class="muted">Entre ton code PIN pour accéder à tes révisions.</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Code PIN" autocomplete="current-password">
+      <p id="pinError" class="error"></p>
+      <button id="unlockBtn" class="primary full">Déverrouiller</button>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-line"><span class="brand-mark small">SF</span><span>SIO <b>FLASH</b></span></div>
+        <p class="subtitle">Ton espace de révision BTS SIO</p>
+      </div>
+      <button id="settingsBtn" class="icon-btn" aria-label="Réglages">⚙</button>
+    </header>
+
+    <main>
+      <section id="homePage" class="page active">
+        <div class="welcome">
+          <div><p class="eyebrow">TON ESPACE PERSONNEL</p><h1>Prêt à progresser ?</h1><p class="muted">Quelques cartes chaque jour font la différence.</p></div>
+          <div class="streak">✦<strong id="reviewCount">0</strong><small>révisions</small></div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-head"><span>Ta progression</span><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+          <div class="stats-foot"><span><b id="knownCount">0</b> cartes maîtrisées</span><span><b id="totalCount">0</b> cartes au total</span></div>
+        </div>
+        <div class="section-head"><div><p class="eyebrow">APPRENTISSAGE</p><h2>Mes matières</h2></div><button id="addSubjectBtn" class="text-btn">＋ Ajouter</button></div>
+        <div id="subjectGrid" class="subject-grid"></div>
+        <button id="favoritesShortcut" class="favorite-shortcut"><span class="favorite-icon">★</span><span><b>Mes favoris</b><small>Retrouve les cartes à revoir</small></span><span class="arrow">›</span></button>
+      </section>
+
+      <section id="subjectPage" class="page">
+        <button class="back-btn" data-go="home">‹ Retour</button>
+        <div class="subject-hero"><div id="subjectEmoji" class="subject-emoji">🔐</div><div><p class="eyebrow">MA MATIÈRE</p><h1 id="subjectTitle">Cybersécurité</h1><p id="subjectMeta" class="muted"></p></div></div>
+        <button id="startReviewBtn" class="primary full">▶ Lancer une révision</button>
+        <div class="section-head"><h2>Mes flashcards</h2><button id="addCardBtn" class="text-btn">＋ Créer</button></div>
+        <div id="cardList" class="card-list"></div>
+      </section>
+
+      <section id="reviewPage" class="page">
+        <div class="review-top"><button class="back-btn" data-go="subject">✕ Quitter</button><span id="reviewPosition" class="muted">1 / 8</span></div>
+        <div class="review-progress"><div id="reviewBar"></div></div>
+        <div class="flashcard" id="flashcard">
+          <div class="card-label" id="cardLabel">QUESTION</div>
+          <div id="flashText" class="flash-text">Que signifie CIA ?</div>
+          <div id="flipHint" class="flip-hint">Appuie sur la carte pour révéler la réponse</div>
+        </div>
+        <button id="flipBtn" class="secondary full">Afficher la réponse</button>
+        <div id="gradeButtons" class="grade-buttons hidden">
+          <button id="againBtn" class="again">✕ À revoir</button>
+          <button id="knownBtn" class="known">✓ Je connais</button>
+        </div>
+      </section>
+
+      <section id="favoritesPage" class="page">
+        <button class="back-btn" data-go="home">‹ Retour</button>
+        <p class="eyebrow">À RETENIR</p><h1>Mes favoris</h1>
+        <div id="favoriteList" class="card-list"></div>
+      </section>
+
+      <section id="settingsPage" class="page">
+        <button class="back-btn" data-go="home">‹ Retour</button>
+        <p class="eyebrow">PERSONNALISATION</p><h1>Réglages</h1>
+        <div class="settings-group">
+          <label for="themeSelect">Apparence</label><select id="themeSelect"><option value="system">Automatique</option><option value="dark">Sombre</option><option value="light">Clair</option></select>
+          <div class="setting-row"><div><b>Verrouillage par PIN</b><small>Protège l’ouverture de SIO FLASH</small></div><button id="pinSetupBtn" class="secondary">Configurer</button></div>
+        </div>
+        <div class="settings-group">
+          <h3>Mes données</h3>
+          <p class="muted">Tes matières, cartes et statistiques sont conservées dans le stockage de ce navigateur, sur cet appareil.</p>
+          <button id="exportBtn" class="secondary full">Exporter une sauvegarde</button>
+          <label class="secondary full import-label">Importer une sauvegarde<input id="importInput" type="file" accept="application/json"></label>
+          <button id="resetBtn" class="danger full">Réinitialiser toutes les données</button>
+        </div>
+        <p class="privacy-note">🔒 Aucune synchronisation ni aucun compte : tes données restent sur ton iPhone dans ce navigateur.</p>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="home"><span>⌂</span><small>Accueil</small></button>
+      <button class="tab" data-tab="favorites"><span>☆</span><small>Favoris</small></button>
+      <button class="tab" data-tab="settings"><span>⚙</span><small>Réglages</small></button>
+    </nav>
+  </div>
+
+  <dialog id="subjectDialog"><form method="dialog" id="subjectForm" class="dialog-card"><div class="dialog-head"><h2>Nouvelle matière</h2><button class="close-btn" value="cancel">✕</button></div><label>Nom<input id="newSubjectName" required maxlength="35" placeholder="Ex. : Culture générale"></label><label>Icône<select id="newSubjectEmoji"><option>📘</option><option>🔐</option><option>🌐</option><option>💻</option><option>🖥️</option><option>⚖️</option><option>🇬🇧</option><option>🔢</option><option>🧠</option></select></label><button class="primary full" id="saveSubjectBtn" value="default">Créer la matière</button></form></dialog>
+
+  <dialog id="cardDialog"><form method="dialog" id="cardForm" class="dialog-card"><div class="dialog-head"><h2>Nouvelle flashcard</h2><button class="close-btn" value="cancel">✕</button></div><label>Question<textarea id="newQuestion" required maxlength="180" rows="3" placeholder="Écris la question…"></textarea></label><label>Réponse<textarea id="newAnswer" required maxlength="240" rows="4" placeholder="Écris la réponse…"></textarea></label><button class="primary full" id="saveCardBtn" value="default">Enregistrer</button></form></dialog>
+
+  <dialog id="pinDialog"><form method="dialog" id="pinForm" class="dialog-card"><div class="dialog-head"><h2>Créer un code PIN</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un code de 4 à 6 chiffres. Ne l'oublie pas.</p><label>Nouveau PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="4 à 6 chiffres"></label><label>Confirmer le PIN<input id="confirmPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="Répète le code"></label><button class="primary full" id="savePinBtn" value="default">Activer le verrouillage</button></form></dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
