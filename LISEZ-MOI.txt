@@ -1,25 +1,23 @@
-SIO FLASH — VERSION ÉTENDUE
-
-Cette version conserve les données locales déjà enregistrées sur l'appareil (même clé de stockage) et ajoute des cartes à la bibliothèque sans supprimer les cartes personnalisées.
+SIO FLASH — VERSION GAMIFIÉE BTS SIO
 
 NOUVEAUTÉS
-- Bibliothèque enrichie : cybersécurité, réseaux, systèmes, développement, CEJM, anglais, mathématiques, bases de données/SQL, HTML/CSS, Python/algorithmique, IoT et culture informatique.
-- Logo modernisé bouclier + circuit électronique.
-- Révisions, favoris, statistiques, création de matières/cartes, thèmes clair/sombre, export/import, mot de passe et PIN locaux.
-- Les nouvelles matières et cartes sont ajoutées automatiquement à la première ouverture après mise à jour.
+- Profil local personnalisable avec pseudo (aucun compte serveur).
+- XP et niveaux : 10 XP par flashcard révisée, 5 XP par carte créée, bonus missions, CTF et examens.
+- Missions quotidiennes : 10 révisions, un challenge CTF, un examen blanc et 3 flashcards créées.
+- Challenges CTF interactifs (cybersécurité, réseau, SQL, HTTP, Python), feedback et XP.
+- Examens blancs à partir de tes flashcards : QCM, timer, score sur 20, XP et recommencer.
+- Barre de navigation simplifiée : Accueil, CTF, Examens, Profil. Réglages et sauvegardes depuis Profil.
+- Flashcards et matières toujours enregistrées localement; export JSON et import JSON conservés.
 
-MISE À JOUR SUR GITHUB PAGES (iPhone)
-1. Ouvrir le dépôt GitHub > Add file > Upload files.
-2. Envoyer les fichiers de cette archive en remplaçant les anciens : index.html, app.js, style.css, manifest.json, sw.js, icon-192.png et icon-512.png.
-3. Commit changes.
-4. Attendre la publication GitHub Pages.
-5. Fermer puis rouvrir l'application. Si l'ancienne version reste affichée, ouvrir le site dans Safari et actualiser.
 
-PARTAGE AVEC TES AMIS
-Le site GitHub Pages est public : partage simplement le lien https://jimmyportfolio.github.io/sio-flashcard/ . Chaque ami peut l'ajouter à son écran d'accueil. Les cartes et statistiques restent actuellement enregistrées localement sur chaque appareil.
+INSTALLATION / MISE À JOUR GITHUB PAGES
+1. Dans le dépôt GitHub, remplace les fichiers du projet par ceux de cette archive.
+2. Commit/push les modifications et attends la mise à jour de GitHub Pages.
+3. Recharge le site. Si l'ancienne version reste en cache, ferme l'application/site et rouvre-le.
 
-COMPTES UTILISATEURS ET SYNCHRONISATION
-Un vrai compte (inscription/connexion e-mail) et la synchronisation entre appareils nécessitent un service backend comme Supabase. GitHub Pages seul ne fournit pas de base de données ni d'authentification. Il faut créer un projet Supabase, configurer les clés publiques et les règles de sécurité (RLS) avant d'activer cette fonction. Ne jamais mettre une clé secrète/service_role dans le code public. Cette version ne prétend donc pas créer de vrais comptes : la mise en place Supabase est une étape séparée.
-
-SÉCURITÉ
-Le mot de passe et le PIN de l'application sont des verrous locaux d'interface, pas une authentification serveur. Ne stocke pas de données sensibles dans cette version. Les amis utilisant le lien ont leur propre stockage local.
+DONNÉES ET LIMITES
+- Le pseudo, les cartes, l'XP et les statistiques sont enregistrés dans le navigateur (localStorage).
+- Il n'y a pas de vrai compte e-mail, de connexion serveur ou de synchronisation entre appareils.
+- Le CTF est une première collection de mini-challenges pédagogiques, pas un environnement d'exploitation technique.
+- Pour des comptes et une synchronisation, prévoir un backend (ex. Supabase) et des règles de sécurité adaptées.
+- Les examens blancs utilisent les flashcards existantes : crée ou importe des cartes pour enrichir les QCM.

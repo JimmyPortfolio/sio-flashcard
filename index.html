@@ -52,6 +52,9 @@
         </div>
         <div class="section-head"><div><p class="eyebrow">APPRENTISSAGE</p><h2>Mes matières</h2></div><button id="addSubjectBtn" class="text-btn">＋ Ajouter</button></div>
         <div id="subjectGrid" class="subject-grid"></div>
+        <div class="game-stats" id="gameStats"><div class="level-line"><div><small>TON NIVEAU</small><strong id="levelName">Débutant SIO</strong></div><div class="level-badge">LVL <b id="levelNum">1</b></div></div><div class="xp-track"><div id="xpBar"></div></div><div class="xp-foot"><span id="xpText">0 / 100 XP</span><span id="xpTotal">0 XP total</span></div></div>
+        <div class="section-head"><div><p class="eyebrow">OBJECTIFS</p><h2>Missions du jour</h2></div></div><div id="dailyTasks" class="task-list"></div>
+        <div class="quick-grid"><button class="quick-card" data-tab="ctf"><span>🚩</span><b>CTF</b><small>Défis techniques</small></button><button class="quick-card" data-tab="exam"><span>📝</span><b>Exam blanc</b><small>Teste tes connaissances</small></button></div>
         <button id="favoritesShortcut" class="favorite-shortcut"><span class="favorite-icon">★</span><span><b>Mes favoris</b><small>Retrouve les cartes à revoir</small></span><span class="arrow">›</span></button>
       </section>
 
@@ -78,6 +81,9 @@
         </div>
       </section>
 
+      <section id="ctfPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ZONE DE CHALLENGE</p><h1>CTF & défis</h1><p class="muted">Résous les challenges pour gagner de l'expérience.</p><div id="ctfList" class="challenge-list"></div></section>
+      <section id="examPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">MODE ÉVALUATION</p><h1>Examen blanc</h1><div id="examSetup" class="settings-group"><p class="muted">Lance un QCM aléatoire à partir de tes flashcards.</p><label>Nombre de questions<select id="examLength"><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select></label><button id="startExamBtn" class="primary full">Commencer l'examen</button></div><div id="examQuiz" class="hidden"><div class="exam-meta"><span id="examProgress">Question 1</span><span id="examTimer">--:--</span></div><div class="review-progress"><div id="examBar"></div></div><div class="exam-question" id="examQuestion"></div><div id="examOptions" class="exam-options"></div><button id="examNextBtn" class="primary full" disabled>Question suivante</button></div><div id="examResult" class="hidden settings-group"></div></section>
+      <section id="profilePage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>Mon profil</h1><div class="profile-card"><div class="avatar">🎓</div><div><h2 id="profileName">Étudiant SIO</h2><p class="muted">Progression locale</p></div></div><div class="settings-group profile-stats"><div><b id="profileXp">0</b><small>XP</small></div><div><b id="profileLevel">1</b><small>Niveau</small></div><div><b id="profileReviews">0</b><small>Révisions</small></div></div><button id="editProfileBtn" class="secondary full">Modifier mon pseudo</button><button id="settingsShortcut" class="secondary full profile-settings">⚙ Réglages et sauvegarde</button></section>
       <section id="favoritesPage" class="page">
         <button class="back-btn" data-go="home">‹ Retour</button>
         <p class="eyebrow">À RETENIR</p><h1>Mes favoris</h1>
@@ -105,8 +111,9 @@
 
     <nav class="tabbar">
       <button class="tab active" data-tab="home"><span>⌂</span><small>Accueil</small></button>
-      <button class="tab" data-tab="favorites"><span>☆</span><small>Favoris</small></button>
-      <button class="tab" data-tab="settings"><span>⚙</span><small>Réglages</small></button>
+      <button class="tab" data-tab="ctf"><span>🚩</span><small>CTF</small></button>
+      <button class="tab" data-tab="exam"><span>📝</span><small>Examens</small></button>
+      <button class="tab" data-tab="profile"><span>👤</span><small>Profil</small></button>
     </nav>
   </div>
 
@@ -117,6 +124,8 @@
   <dialog id="passwordDialog"><form method="dialog" id="passwordForm" class="dialog-card"><div class="dialog-head"><h2>Créer un mot de passe</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un mot de passe personnel d'au moins 8 caractères.</p><label>Nouveau mot de passe<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirmer<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary full" id="savePasswordBtn" value="default">Activer le mot de passe</button></form></dialog>
   <dialog id="pinDialog"><form method="dialog" id="pinForm" class="dialog-card"><div class="dialog-head"><h2>Créer un code PIN</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un code de 4 à 6 chiffres. Ne l'oublie pas.</p><label>Nouveau PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="4 à 6 chiffres"></label><label>Confirmer le PIN<input id="confirmPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="Répète le code"></label><button class="primary full" id="savePinBtn" value="default">Activer le code PIN</button></form></dialog>
 
+  <dialog id="profileDialog"><form method="dialog" id="profileForm" class="dialog-card"><div class="dialog-head"><h2>Ton profil étudiant</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un pseudo pour personnaliser ton espace SIO FLASH.</p><label>Pseudo<input id="newProfileName" maxlength="24" required placeholder="Ex. : NetRunner"></label><button class="primary full" id="saveProfileBtn" value="default">Enregistrer mon profil</button></form></dialog>
+  <dialog id="challengeDialog"><form method="dialog" class="dialog-card"><div class="dialog-head"><h2 id="challengeTitle">Challenge</h2><button class="close-btn" value="cancel">✕</button></div><p id="challengeDesc"></p><label id="challengeAnswerLabel">Ta réponse<input id="challengeAnswer" autocomplete="off" placeholder="Réponse"></label><button class="primary full" id="challengeSubmitBtn" value="default">Valider</button><p id="challengeFeedback"></p></form></dialog>
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
 </body>
