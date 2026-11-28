@@ -1,23 +1,25 @@
-# SIO FLASH — version privée installable sur iPhone
+SIO FLASH — VERSION ÉTENDUE
 
-## Ce que contient cette version
-- Interface mobile adaptée à l'iPhone, thèmes sombre et clair.
-- 7 matières BTS SIO avec un premier jeu de flashcards.
-- Révision recto/verso, mélange aléatoire, « Je connais » / « À revoir ».
-- Favoris, création de matières et de cartes.
-- Statistiques, export et import de sauvegarde.
-- Fonctionnement hors ligne après le premier chargement, si hébergé en HTTPS.
-- Données stockées dans le stockage local du navigateur ; aucun compte ni serveur de données.
+Cette version conserve les données locales déjà enregistrées sur l'appareil (même clé de stockage) et ajoute des cartes à la bibliothèque sans supprimer les cartes personnalisées.
 
-## Installation sur iPhone
-1. Héberge le contenu de ce dossier sur un hébergeur statique HTTPS privé ou à accès protégé.
-2. Ouvre l'adresse du site dans Safari sur ton iPhone.
-3. Appuie sur Partager (carré avec flèche vers le haut).
-4. Choisis « Sur l'écran d'accueil » puis « Ajouter ».
-5. Lance SIO FLASH depuis sa nouvelle icône.
+NOUVEAUTÉS
+- Bibliothèque enrichie : cybersécurité, réseaux, systèmes, développement, CEJM, anglais, mathématiques, bases de données/SQL, HTML/CSS, Python/algorithmique, IoT et culture informatique.
+- Logo modernisé bouclier + circuit électronique.
+- Révisions, favoris, statistiques, création de matières/cartes, thèmes clair/sombre, export/import, mot de passe et PIN locaux.
+- Les nouvelles matières et cartes sont ajoutées automatiquement à la première ouverture après mise à jour.
 
-## Important : confidentialité
-Le site n'est pas publié sur l'App Store. Pour qu'il soit réellement privé sur Internet, active une protection d'accès chez l'hébergeur (ou héberge-le sur un espace privé). Le PIN intégré protège l'interface, mais ne remplace pas une authentification côté hébergeur : les données restent locales au navigateur et ne sont pas chiffrées. Ne mets pas de données sensibles dans les cartes. Fais régulièrement une exportation de sauvegarde.
+MISE À JOUR SUR GITHUB PAGES (iPhone)
+1. Ouvrir le dépôt GitHub > Add file > Upload files.
+2. Envoyer les fichiers de cette archive en remplaçant les anciens : index.html, app.js, style.css, manifest.json, sw.js, icon-192.png et icon-512.png.
+3. Commit changes.
+4. Attendre la publication GitHub Pages.
+5. Fermer puis rouvrir l'application. Si l'ancienne version reste affichée, ouvrir le site dans Safari et actualiser.
 
-## Limite
-Le service worker et l'installation PWA exigent une origine HTTPS (ou localhost). Ouvrir directement index.html depuis Fichiers ne suffit pas pour l'installation hors ligne.
+PARTAGE AVEC TES AMIS
+Le site GitHub Pages est public : partage simplement le lien https://jimmyportfolio.github.io/sio-flashcard/ . Chaque ami peut l'ajouter à son écran d'accueil. Les cartes et statistiques restent actuellement enregistrées localement sur chaque appareil.
+
+COMPTES UTILISATEURS ET SYNCHRONISATION
+Un vrai compte (inscription/connexion e-mail) et la synchronisation entre appareils nécessitent un service backend comme Supabase. GitHub Pages seul ne fournit pas de base de données ni d'authentification. Il faut créer un projet Supabase, configurer les clés publiques et les règles de sécurité (RLS) avant d'activer cette fonction. Ne jamais mettre une clé secrète/service_role dans le code public. Cette version ne prétend donc pas créer de vrais comptes : la mise en place Supabase est une étape séparée.
+
+SÉCURITÉ
+Le mot de passe et le PIN de l'application sont des verrous locaux d'interface, pas une authentification serveur. Ne stocke pas de données sensibles dans cette version. Les amis utilisant le lien ont leur propre stockage local.

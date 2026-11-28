@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#0e1020",
   "theme_color": "#101225",
-  "description": "Application privée de flashcards pour réviser le BTS SIO.",
+  "description": "Plateforme de révision BTS SIO : flashcards, cybersécurité, réseaux, développement et matières générales.",
   "icons": [
     {
       "src": "icon-192.png",

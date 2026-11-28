@@ -15,20 +15,25 @@
 <body>
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
-      <div class="brand-mark">SF</div>
+      <img class="brand-logo" src="icon-512.png" alt="Logo SIO FLASH">
       <p class="eyebrow">ESPACE PERSONNEL</p>
       <h1>SIO FLASH</h1>
       <p class="muted">Entre ton code PIN pour accéder à tes révisions.</p>
-      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Code PIN" autocomplete="current-password">
+      <div id="passwordStep">
+        <input id="passwordInput" class="pin-input" type="password" placeholder="Mot de passe" autocomplete="current-password">
+      </div>
+      <div id="pinStep" class="hidden">
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Code PIN" autocomplete="current-password">
+      </div>
       <p id="pinError" class="error"></p>
-      <button id="unlockBtn" class="primary full">Déverrouiller</button>
+      <button id="unlockBtn" class="primary full">Continuer</button>
     </div>
   </div>
 
   <div id="app" class="app-shell">
     <header class="topbar">
       <div>
-        <div class="brand-line"><span class="brand-mark small">SF</span><span>SIO <b>FLASH</b></span></div>
+        <div class="brand-line"><img class="brand-logo small" src="icon-192.png" alt=""><span>SIO <b>FLASH</b></span></div>
         <p class="subtitle">Ton espace de révision BTS SIO</p>
       </div>
       <button id="settingsBtn" class="icon-btn" aria-label="Réglages">⚙</button>
@@ -84,7 +89,8 @@
         <p class="eyebrow">PERSONNALISATION</p><h1>Réglages</h1>
         <div class="settings-group">
           <label for="themeSelect">Apparence</label><select id="themeSelect"><option value="system">Automatique</option><option value="dark">Sombre</option><option value="light">Clair</option></select>
-          <div class="setting-row"><div><b>Verrouillage par PIN</b><small>Protège l’ouverture de SIO FLASH</small></div><button id="pinSetupBtn" class="secondary">Configurer</button></div>
+          <div class="setting-row"><div><b>Mot de passe</b><small>Première étape de protection</small></div><button id="passwordSetupBtn" class="secondary">Configurer</button></div>
+          <div class="setting-row"><div><b>Code PIN</b><small>Deuxième étape de protection</small></div><button id="pinSetupBtn" class="secondary">Configurer</button></div>
         </div>
         <div class="settings-group">
           <h3>Mes données</h3>
@@ -108,7 +114,8 @@
 
   <dialog id="cardDialog"><form method="dialog" id="cardForm" class="dialog-card"><div class="dialog-head"><h2>Nouvelle flashcard</h2><button class="close-btn" value="cancel">✕</button></div><label>Question<textarea id="newQuestion" required maxlength="180" rows="3" placeholder="Écris la question…"></textarea></label><label>Réponse<textarea id="newAnswer" required maxlength="240" rows="4" placeholder="Écris la réponse…"></textarea></label><button class="primary full" id="saveCardBtn" value="default">Enregistrer</button></form></dialog>
 
-  <dialog id="pinDialog"><form method="dialog" id="pinForm" class="dialog-card"><div class="dialog-head"><h2>Créer un code PIN</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un code de 4 à 6 chiffres. Ne l'oublie pas.</p><label>Nouveau PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="4 à 6 chiffres"></label><label>Confirmer le PIN<input id="confirmPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="Répète le code"></label><button class="primary full" id="savePinBtn" value="default">Activer le verrouillage</button></form></dialog>
+  <dialog id="passwordDialog"><form method="dialog" id="passwordForm" class="dialog-card"><div class="dialog-head"><h2>Créer un mot de passe</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un mot de passe personnel d'au moins 8 caractères.</p><label>Nouveau mot de passe<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirmer<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary full" id="savePasswordBtn" value="default">Activer le mot de passe</button></form></dialog>
+  <dialog id="pinDialog"><form method="dialog" id="pinForm" class="dialog-card"><div class="dialog-head"><h2>Créer un code PIN</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un code de 4 à 6 chiffres. Ne l'oublie pas.</p><label>Nouveau PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="4 à 6 chiffres"></label><label>Confirmer le PIN<input id="confirmPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="Répète le code"></label><button class="primary full" id="savePinBtn" value="default">Activer le code PIN</button></form></dialog>
 
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
