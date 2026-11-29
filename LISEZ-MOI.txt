@@ -1,4 +1,4 @@
-SIO FLASH — CYBER LAB / BTS SIO
+CYBERLAB BY JIM — BTS SIO / CYBER LAB
 
 IDENTITÉ VISUELLE
 - Nouveau logo vectoriel : bouclier, circuits et éclair symbolisant la cybersécurité et l’informatique.
@@ -12,7 +12,7 @@ NOUVEAUTÉS CYBER LAB
 - CTF : challenges terminés marqués et récompense XP par challenge (une fois chacun).
 - Profil : historique des derniers examens.
 
-SIO FLASH — VERSION GAMIFIÉE BTS SIO
+CYBERLAB BY JIM — VERSION GAMIFIÉE BTS SIO
 
 NOUVEAUTÉS
 - Profil local personnalisable avec pseudo (aucun compte serveur).
@@ -43,3 +43,14 @@ MODE COMPTE SECURISE (OPTIONNEL)
 - Ne pas publier de service_role key ni de secret.
 - Le panel admin est seulement une console de statut/profils; ce n'est pas encore une administration complète.
 - XP/CTF/examens restent client-side et anti-triche non garantis.
+
+NOUVEAUTÉS CYBERLAB BY JIM
+- Identité violette et jaune inspirée du basket (palette Lakers), nouveau logo shield/circuit/éclair.
+- Rotation de 5 CTF parmi une banque de défis : toutes les 12 ou 24 heures (réglable).
+- Quiz express générés à partir des flashcards et questions mélangées.
+- Code Academy : exercices Python simplifiés et console pédagogique limitée, sans exécuter de code arbitraire.
+- Les flashcards marquées « À revoir » reviennent dans une seconde passe à la fin de la session.
+- Une révision terminée peut être relancée immédiatement.
+
+LIMITES DU MINI-INTERPRÉTEUR
+La console Code Academy ne remplace pas Python : elle simule un petit sous-ensemble (affichage, variables simples, calculs, listes, len, if basique et boucle range courte). Elle n'exécute pas de commandes système ni de code arbitraire.

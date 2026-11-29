@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#101225">
+  <meta name="theme-color" content="#552583">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SIO FLASH">
+  <meta name="apple-mobile-web-app-title" content="Cyberlab by Jim">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
-  <title>SIO FLASH</title>
+  <title>Cyberlab by Jim</title>
 </head>
 <body>
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
-      <img class="brand-logo" src="logo.svg" alt="Logo SIO FLASH">
+      <img class="brand-logo" src="logo.svg" alt="Logo Cyberlab by Jim">
       <p class="eyebrow">ESPACE PERSONNEL</p>
-      <h1>SIO FLASH</h1>
+      <h1>Cyberlab by Jim</h1>
       <p class="muted">Entre ton code PIN pour accéder à tes révisions.</p>
       <div id="passwordStep">
         <input id="passwordInput" class="pin-input" type="password" placeholder="Mot de passe" autocomplete="current-password">
@@ -35,8 +35,8 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div>
-        <div class="brand-line"><img class="brand-logo small" src="logo.svg" alt=""><span>SIO <b>FLASH</b></span></div>
-        <p class="subtitle">Ton espace de révision BTS SIO</p>
+        <div class="brand-line"><img class="brand-logo small" src="logo.svg" alt=""><span>Cyberlab <b>by Jim</b></span></div>
+        <p class="subtitle">Ton centre d’entraînement BTS SIO</p>
       </div>
       <button id="settingsBtn" class="icon-btn" aria-label="Réglages">⚙</button>
     </header>
@@ -56,7 +56,7 @@
         <div id="subjectGrid" class="subject-grid"></div>
         <div class="game-stats" id="gameStats"><div class="level-line"><div><small>TON NIVEAU</small><strong id="levelName">Débutant SIO</strong></div><div class="level-badge">LVL <b id="levelNum">1</b></div></div><div class="xp-track"><div id="xpBar"></div></div><div class="xp-foot"><span id="xpText">0 / 100 XP</span><span id="xpTotal">0 XP total</span></div></div>
         <div class="section-head"><div><p class="eyebrow">OBJECTIFS</p><h2>Missions du jour</h2></div></div><div id="dailyTasks" class="task-list"></div>
-        <div class="quick-grid"><button class="quick-card" data-tab="ctf"><span>🚩</span><b>CTF</b><small>Défis techniques</small></button><button class="quick-card" data-tab="exam"><span>📝</span><b>Exam blanc</b><small>Teste tes connaissances</small></button></div>
+        <div class="quick-grid"><button class="quick-card" data-tab="ctf"><span>🚩</span><b>CTF</b><small>Défis techniques</small></button><button class="quick-card" data-tab="exam"><span>📝</span><b>Exam blanc</b><small>Teste tes connaissances</small></button><button class="quick-card" data-tab="quiz"><span>⚡</span><b>Quiz express</b><small>Questions renouvelées</small></button></div>
         <button id="favoritesShortcut" class="favorite-shortcut"><span class="favorite-icon">★</span><span><b>Mes favoris</b><small>Retrouve les cartes à revoir</small></span><span class="arrow">›</span></button>
       </section>
 
@@ -83,12 +83,14 @@
         </div>
       </section>
 
-      <section id="labPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">LABORATOIRE PRATIQUE</p><h1>Cyber LAB</h1><p class="muted">Des outils pour comprendre, calculer et t'entraîner sans quitter SIO FLASH.</p>
+      <section id="labPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">LABORATOIRE PRATIQUE</p><h1>Cyber LAB</h1><p class="muted">Des outils pour comprendre, calculer et t'entraîner sans quitter Cyberlab by Jim.</p>
         <div class="lab-card"><h2>🌐 Calculateur IPv4 / CIDR</h2><p class="muted">Calcule le réseau, broadcast, plage d'hôtes et nombre d'adresses.</p><div class="lab-inputs"><label>Adresse IPv4<input id="ipInput" value="192.168.1.130" inputmode="decimal"></label><label>Préfixe CIDR<input id="cidrInput" type="number" min="0" max="32" value="26"></label></div><button id="calcIpBtn" class="primary full">Calculer</button><div id="ipResults" class="lab-results"></div></div>
         <div class="lab-card"><h2>⌨️ Cheat sheet</h2><p class="muted">Commandes pratiques Linux, Windows et Git. Recherche et copie rapide.</p><input id="commandSearch" placeholder="Rechercher une commande ou une description…"><div id="commandList" class="command-list"></div></div>
         <div class="lab-card"><h2>⏱️ Focus Pomodoro</h2><p class="muted">Travaille 25 minutes, fais une courte pause, recommence.</p><div class="pomodoro"><strong id="pomodoroTime">25:00</strong><small id="pomodoroLabel">Session de concentration</small></div><div class="pomodoro-actions"><button id="pomodoroStart" class="primary">Démarrer</button><button id="pomodoroReset" class="secondary">Réinitialiser</button></div></div>
       </section>
-      <section id="ctfPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ZONE DE CHALLENGE</p><h1>CTF & défis</h1><p class="muted">Résous les challenges pour gagner de l'expérience.</p><div id="ctfList" class="challenge-list"></div></section>
+      <section id="codePage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">CODE ACADEMY</p><h1>Défis de programmation</h1><p class="muted">Écris ton code, lance-le dans la console pédagogique et valide le résultat. Cette console simule un petit sous-ensemble Python sans exécuter de code arbitraire.</p><div class="lab-card"><label for="codeChallengeSelect">Exercice</label><select id="codeChallengeSelect"></select><h2 id="codeChallengeTitle"></h2><p id="codeChallengePrompt"></p><textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" class="code-editor" rows="9"></textarea><div class="code-actions"><button id="runCodeBtn" class="secondary">▶ Exécuter</button><button id="checkCodeBtn" class="primary">✓ Vérifier</button></div><div class="console-panel"><div class="console-head">CONSOLE · OUTPUT</div><pre id="codeConsole">Prêt à exécuter ton code…</pre></div><p id="codeFeedback" aria-live="polite"></p></div></section>
+      <section id="quizPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">QUIZ ROTATIF</p><h1>Quiz express</h1><p id="quizCycleInfo" class="muted">Questions renouvelées automatiquement.</p><div id="quizSetup" class="lab-card"><label>Nombre de questions<select id="quizLength"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option></select></label><button id="startQuizBtn" class="primary full">Lancer le quiz</button></div><div id="quizGame" class="hidden"><div class="exam-meta"><span id="quizProgress"></span><span id="quizScore"></span></div><div class="review-progress"><div id="quizBar"></div></div><div id="quizQuestion" class="exam-question"></div><div id="quizOptions" class="exam-options"></div><button id="quizNextBtn" class="primary full" disabled>Question suivante</button></div><div id="quizResult" class="hidden settings-group"></div></section>
+            <section id="ctfPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ZONE DE CHALLENGE</p><h1>CTF & défis</h1><p class="muted">Résous les challenges pour gagner de l'expérience.</p><p id="ctfCycleInfo" class="muted">Rotation automatique des challenges.</p><div id="ctfList" class="challenge-list"></div></section>
       <section id="examPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">MODE ÉVALUATION</p><h1>Examen blanc</h1><div id="examSetup" class="settings-group"><p class="muted">Lance un QCM aléatoire à partir de tes flashcards.</p><label>Nombre de questions<select id="examLength"><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select></label><button id="startExamBtn" class="primary full">Commencer l'examen</button></div><div id="examQuiz" class="hidden"><div class="exam-meta"><span id="examProgress">Question 1</span><span id="examTimer">--:--</span></div><div class="review-progress"><div id="examBar"></div></div><div class="exam-question" id="examQuestion"></div><div id="examOptions" class="exam-options"></div><button id="examNextBtn" class="primary full" disabled>Question suivante</button></div><div id="examResult" class="hidden settings-group"></div></section>
       <section id="profilePage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>Mon profil</h1><div class="profile-card"><div class="avatar">🎓</div><div><h2 id="profileName">Étudiant SIO</h2><p class="muted">Progression locale</p></div></div><div class="settings-group profile-stats"><div><b id="profileXp">0</b><small>XP</small></div><div><b id="profileLevel">1</b><small>Niveau</small></div><div><b id="profileReviews">0</b><small>Révisions</small></div></div><div id="examHistory" class="settings-group"><h3>Historique des examens</h3><p class="muted">Tes dernières performances seront affichées ici.</p></div><button id="editProfileBtn" class="secondary full">Modifier mon pseudo</button><button id="settingsShortcut" class="secondary full profile-settings">⚙ Réglages et sauvegarde</button>
         <div class="settings-group cloud-account" id="cloudAccount">
@@ -118,7 +120,7 @@
         <button class="back-btn" data-go="home">‹ Retour</button>
         <p class="eyebrow">PERSONNALISATION</p><h1>Réglages</h1>
         <div class="settings-group">
-          <label for="themeSelect">Apparence</label><select id="themeSelect"><option value="system">Automatique</option><option value="dark">Sombre</option><option value="light">Clair</option></select>
+          <label for="themeSelect">Apparence</label><select id="themeSelect"><option value="system">Automatique</option><option value="dark">Sombre</option><option value="light">Clair</option></select><label for="refreshHours">Renouvellement CTF & quiz</label><select id="refreshHours"><option value="12">Toutes les 12 heures</option><option value="24" selected>Toutes les 24 heures</option></select>
           <div class="setting-row"><div><b>Mot de passe</b><small>Première étape de protection</small></div><button id="passwordSetupBtn" class="secondary">Configurer</button></div>
           <div class="setting-row"><div><b>Code PIN</b><small>Deuxième étape de protection</small></div><button id="pinSetupBtn" class="secondary">Configurer</button></div>
         </div>
@@ -135,7 +137,7 @@
 
     <nav class="tabbar">
       <button class="tab active" data-tab="home"><span>⌂</span><small>Accueil</small></button>
-      <button class="tab" data-tab="lab"><span>⌘</span><small>LAB</small></button><button class="tab" data-tab="ctf"><span>🚩</span><small>CTF</small></button>
+      <button class="tab" data-tab="lab"><span>⌘</span><small>LAB</small></button><button class="tab" data-tab="code"><span>⌨</span><small>CODE</small></button><button class="tab" data-tab="ctf"><span>🚩</span><small>CTF</small></button>
       <button class="tab" data-tab="exam"><span>📝</span><small>Examens</small></button>
       <button class="tab" data-tab="profile"><span>👤</span><small>Profil</small></button>
     </nav>
@@ -148,7 +150,7 @@
   <dialog id="passwordDialog"><form method="dialog" id="passwordForm" class="dialog-card"><div class="dialog-head"><h2>Créer un mot de passe</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un mot de passe personnel d'au moins 8 caractères.</p><label>Nouveau mot de passe<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label>Confirmer<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary full" id="savePasswordBtn" value="default">Activer le mot de passe</button></form></dialog>
   <dialog id="pinDialog"><form method="dialog" id="pinForm" class="dialog-card"><div class="dialog-head"><h2>Créer un code PIN</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un code de 4 à 6 chiffres. Ne l'oublie pas.</p><label>Nouveau PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="4 à 6 chiffres"></label><label>Confirmer le PIN<input id="confirmPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="Répète le code"></label><button class="primary full" id="savePinBtn" value="default">Activer le code PIN</button></form></dialog>
 
-  <dialog id="profileDialog"><form method="dialog" id="profileForm" class="dialog-card"><div class="dialog-head"><h2>Ton profil étudiant</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un pseudo pour personnaliser ton espace SIO FLASH.</p><label>Pseudo<input id="newProfileName" maxlength="24" required placeholder="Ex. : NetRunner"></label><button class="primary full" id="saveProfileBtn" value="default">Enregistrer mon profil</button></form></dialog>
+  <dialog id="profileDialog"><form method="dialog" id="profileForm" class="dialog-card"><div class="dialog-head"><h2>Ton profil étudiant</h2><button class="close-btn" value="cancel">✕</button></div><p class="muted">Choisis un pseudo pour personnaliser ton espace Cyberlab by Jim.</p><label>Pseudo<input id="newProfileName" maxlength="24" required placeholder="Ex. : NetRunner"></label><button class="primary full" id="saveProfileBtn" value="default">Enregistrer mon profil</button></form></dialog>
   <dialog id="challengeDialog"><form method="dialog" class="dialog-card"><div class="dialog-head"><h2 id="challengeTitle">Challenge</h2><button class="close-btn" value="cancel">✕</button></div><p id="challengeDesc"></p><label id="challengeAnswerLabel">Ta réponse<input id="challengeAnswer" autocomplete="off" placeholder="Réponse"></label><button class="primary full" id="challengeSubmitBtn" value="default">Valider</button><p id="challengeFeedback"></p></form></dialog>
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>

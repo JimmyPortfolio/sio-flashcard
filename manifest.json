@@ -1,13 +1,21 @@
 {
-  "name": "SIO FLASH — Cyber learning BTS SIO",
-  "short_name": "SIO FLASH",
+  "name": "Cyberlab by Jim — BTS SIO Cyber Academy",
+  "short_name": "Cyberlab by Jim",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0e1020",
-  "theme_color": "#071b36",
-  "description": "Plateforme gamifiée BTS SIO : flashcards, cybersécurité, CTF, réseau, examens, laboratoire et progression.",
+  "background_color": "#180b2d",
+  "theme_color": "#552583",
+  "description": "Cyberlab by Jim : plateforme de révision BTS SIO, CTF, code, quiz, flashcards et laboratoire informatique.",
   "icons": [
-    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
