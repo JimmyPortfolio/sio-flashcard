@@ -1,21 +1,13 @@
 {
-  "name": "SIO FLASH – Révisions BTS SIO",
+  "name": "SIO FLASH — Cyber learning BTS SIO",
   "short_name": "SIO FLASH",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0e1020",
-  "theme_color": "#101225",
-  "description": "Plateforme de révision BTS SIO : flashcards, cybersécurité, réseaux, développement et matières générales.",
+  "theme_color": "#071b36",
+  "description": "Plateforme gamifiée BTS SIO : flashcards, cybersécurité, CTF, réseau, examens, laboratoire et progression.",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
   ]
 }

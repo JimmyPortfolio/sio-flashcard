@@ -1,12 +1,26 @@
+SIO FLASH — CYBER LAB / BTS SIO
+
+IDENTITÉ VISUELLE
+- Nouveau logo vectoriel : bouclier, circuits et éclair symbolisant la cybersécurité et l’informatique.
+- logo.svg est le logo principal; les icônes PNG iOS/PWA ont été régénérées.
+
+NOUVEAUTÉS CYBER LAB
+- Calculateur IPv4/CIDR : réseau, broadcast, masque, plage d’hôtes et nombre d’hôtes.
+- Cheat sheet filtrable de commandes Linux, Windows et Git avec copie rapide.
+- Pomodoro 25/5 intégré; les sessions de concentration terminées donnent des XP.
+- Navigation ajoutée : Accueil, LAB, CTF, Examens, Profil.
+- CTF : challenges terminés marqués et récompense XP par challenge (une fois chacun).
+- Profil : historique des derniers examens.
+
 SIO FLASH — VERSION GAMIFIÉE BTS SIO
 
 NOUVEAUTÉS
 - Profil local personnalisable avec pseudo (aucun compte serveur).
 - XP et niveaux : 10 XP par flashcard révisée, 5 XP par carte créée, bonus missions, CTF et examens.
 - Missions quotidiennes : 10 révisions, un challenge CTF, un examen blanc et 3 flashcards créées.
-- Challenges CTF interactifs (cybersécurité, réseau, SQL, HTTP, Python), feedback et XP.
+- Challenges CTF interactifs (cybersécurité, réseau, SQL, HTTP, Python), feedback, progression et récompenses individuelles.
 - Examens blancs à partir de tes flashcards : QCM, timer, score sur 20, XP et recommencer.
-- Barre de navigation simplifiée : Accueil, CTF, Examens, Profil. Réglages et sauvegardes depuis Profil.
+- Navigation : Accueil, LAB, CTF, Examens, Profil. Réglages et sauvegardes depuis Profil.
 - Flashcards et matières toujours enregistrées localement; export JSON et import JSON conservés.
 
 
@@ -21,3 +35,11 @@ DONNÉES ET LIMITES
 - Le CTF est une première collection de mini-challenges pédagogiques, pas un environnement d'exploitation technique.
 - Pour des comptes et une synchronisation, prévoir un backend (ex. Supabase) et des règles de sécurité adaptées.
 - Les examens blancs utilisent les flashcards existantes : crée ou importe des cartes pour enrichir les QCM.
+
+MODE COMPTE SECURISE (OPTIONNEL)
+- Authentification email Supabase, synchro cloud, restauration et console admin minimale sont incluses comme intégration.
+- Configuration nécessaire : lire SECURE-SETUP/README-SECURITE.txt et exécuter SECURE-SETUP/supabase-schema.sql.
+- La connexion cloud reste inactive tant que supabase-config.js n'est pas renseigné.
+- Ne pas publier de service_role key ni de secret.
+- Le panel admin est seulement une console de statut/profils; ce n'est pas encore une administration complète.
+- XP/CTF/examens restent client-side et anti-triche non garantis.

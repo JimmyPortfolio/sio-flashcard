@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#101225">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +17,7 @@
 <body>
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
-      <img class="brand-logo" src="icon-512.png" alt="Logo SIO FLASH">
+      <img class="brand-logo" src="logo.svg" alt="Logo SIO FLASH">
       <p class="eyebrow">ESPACE PERSONNEL</p>
       <h1>SIO FLASH</h1>
       <p class="muted">Entre ton code PIN pour accéder à tes révisions.</p>
@@ -33,7 +35,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div>
-        <div class="brand-line"><img class="brand-logo small" src="icon-192.png" alt=""><span>SIO <b>FLASH</b></span></div>
+        <div class="brand-line"><img class="brand-logo small" src="logo.svg" alt=""><span>SIO <b>FLASH</b></span></div>
         <p class="subtitle">Ton espace de révision BTS SIO</p>
       </div>
       <button id="settingsBtn" class="icon-btn" aria-label="Réglages">⚙</button>
@@ -81,9 +83,31 @@
         </div>
       </section>
 
+      <section id="labPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">LABORATOIRE PRATIQUE</p><h1>Cyber LAB</h1><p class="muted">Des outils pour comprendre, calculer et t'entraîner sans quitter SIO FLASH.</p>
+        <div class="lab-card"><h2>🌐 Calculateur IPv4 / CIDR</h2><p class="muted">Calcule le réseau, broadcast, plage d'hôtes et nombre d'adresses.</p><div class="lab-inputs"><label>Adresse IPv4<input id="ipInput" value="192.168.1.130" inputmode="decimal"></label><label>Préfixe CIDR<input id="cidrInput" type="number" min="0" max="32" value="26"></label></div><button id="calcIpBtn" class="primary full">Calculer</button><div id="ipResults" class="lab-results"></div></div>
+        <div class="lab-card"><h2>⌨️ Cheat sheet</h2><p class="muted">Commandes pratiques Linux, Windows et Git. Recherche et copie rapide.</p><input id="commandSearch" placeholder="Rechercher une commande ou une description…"><div id="commandList" class="command-list"></div></div>
+        <div class="lab-card"><h2>⏱️ Focus Pomodoro</h2><p class="muted">Travaille 25 minutes, fais une courte pause, recommence.</p><div class="pomodoro"><strong id="pomodoroTime">25:00</strong><small id="pomodoroLabel">Session de concentration</small></div><div class="pomodoro-actions"><button id="pomodoroStart" class="primary">Démarrer</button><button id="pomodoroReset" class="secondary">Réinitialiser</button></div></div>
+      </section>
       <section id="ctfPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ZONE DE CHALLENGE</p><h1>CTF & défis</h1><p class="muted">Résous les challenges pour gagner de l'expérience.</p><div id="ctfList" class="challenge-list"></div></section>
       <section id="examPage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">MODE ÉVALUATION</p><h1>Examen blanc</h1><div id="examSetup" class="settings-group"><p class="muted">Lance un QCM aléatoire à partir de tes flashcards.</p><label>Nombre de questions<select id="examLength"><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select></label><button id="startExamBtn" class="primary full">Commencer l'examen</button></div><div id="examQuiz" class="hidden"><div class="exam-meta"><span id="examProgress">Question 1</span><span id="examTimer">--:--</span></div><div class="review-progress"><div id="examBar"></div></div><div class="exam-question" id="examQuestion"></div><div id="examOptions" class="exam-options"></div><button id="examNextBtn" class="primary full" disabled>Question suivante</button></div><div id="examResult" class="hidden settings-group"></div></section>
-      <section id="profilePage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>Mon profil</h1><div class="profile-card"><div class="avatar">🎓</div><div><h2 id="profileName">Étudiant SIO</h2><p class="muted">Progression locale</p></div></div><div class="settings-group profile-stats"><div><b id="profileXp">0</b><small>XP</small></div><div><b id="profileLevel">1</b><small>Niveau</small></div><div><b id="profileReviews">0</b><small>Révisions</small></div></div><button id="editProfileBtn" class="secondary full">Modifier mon pseudo</button><button id="settingsShortcut" class="secondary full profile-settings">⚙ Réglages et sauvegarde</button></section>
+      <section id="profilePage" class="page"><button class="back-btn" data-go="home">‹ Retour</button><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>Mon profil</h1><div class="profile-card"><div class="avatar">🎓</div><div><h2 id="profileName">Étudiant SIO</h2><p class="muted">Progression locale</p></div></div><div class="settings-group profile-stats"><div><b id="profileXp">0</b><small>XP</small></div><div><b id="profileLevel">1</b><small>Niveau</small></div><div><b id="profileReviews">0</b><small>Révisions</small></div></div><div id="examHistory" class="settings-group"><h3>Historique des examens</h3><p class="muted">Tes dernières performances seront affichées ici.</p></div><button id="editProfileBtn" class="secondary full">Modifier mon pseudo</button><button id="settingsShortcut" class="secondary full profile-settings">⚙ Réglages et sauvegarde</button>
+        <div class="settings-group cloud-account" id="cloudAccount">
+          <h3>☁️ Compte sécurisé & synchronisation</h3>
+          <p class="muted">Compte cloud optionnel. À activer après configuration Supabase dans le guide SECURE-SETUP.</p>
+          <div id="cloudSignedOut">
+            <label>Email<input id="cloudEmail" type="email" autocomplete="email" placeholder="ton@email.fr"></label>
+            <label>Mot de passe<input id="cloudPassword" type="password" autocomplete="current-password" minlength="10" placeholder="10 caractères minimum"></label>
+            <div class="cloud-actions"><button id="cloudSignIn" class="primary">Se connecter</button><button id="cloudSignUp" class="secondary">Créer un compte</button></div>
+          </div>
+          <div id="cloudSignedIn" class="hidden"><p id="cloudIdentity" class="success-feedback"></p><div class="cloud-actions"><button id="cloudSync" class="primary">Synchroniser cette sauvegarde</button><button id="cloudRestore" class="secondary">Restaurer du cloud</button><button id="cloudSignOut" class="secondary">Déconnexion</button></div></div>
+          <p id="cloudStatus" class="muted" aria-live="polite"></p>
+        </div>
+        <div id="adminPanel" class="settings-group hidden">
+          <h3>🛡️ Admin Security Console</h3><p class="muted">Accès affiché uniquement si le rôle administrateur est confirmé par la base.</p>
+          <div class="admin-metrics"><div><b id="adminUserCount">—</b><small>Profils visibles</small></div><div><b>RLS</b><small>Policies côté DB</small></div></div>
+          <button id="adminRefresh" class="secondary full">Actualiser les données</button><div id="adminStatus" class="muted"></div>
+        </div>
+      </section>
       <section id="favoritesPage" class="page">
         <button class="back-btn" data-go="home">‹ Retour</button>
         <p class="eyebrow">À RETENIR</p><h1>Mes favoris</h1>
@@ -105,13 +129,13 @@
           <label class="secondary full import-label">Importer une sauvegarde<input id="importInput" type="file" accept="application/json"></label>
           <button id="resetBtn" class="danger full">Réinitialiser toutes les données</button>
         </div>
-        <p class="privacy-note">🔒 Aucune synchronisation ni aucun compte : tes données restent sur ton iPhone dans ce navigateur.</p>
+        <p class="privacy-note">🔒 Mode local par défaut. La synchronisation cloud est optionnelle après configuration du compte Supabase.</p>
       </section>
     </main>
 
     <nav class="tabbar">
       <button class="tab active" data-tab="home"><span>⌂</span><small>Accueil</small></button>
-      <button class="tab" data-tab="ctf"><span>🚩</span><small>CTF</small></button>
+      <button class="tab" data-tab="lab"><span>⌘</span><small>LAB</small></button><button class="tab" data-tab="ctf"><span>🚩</span><small>CTF</small></button>
       <button class="tab" data-tab="exam"><span>📝</span><small>Examens</small></button>
       <button class="tab" data-tab="profile"><span>👤</span><small>Profil</small></button>
     </nav>
@@ -128,5 +152,8 @@
   <dialog id="challengeDialog"><form method="dialog" class="dialog-card"><div class="dialog-head"><h2 id="challengeTitle">Challenge</h2><button class="close-btn" value="cancel">✕</button></div><p id="challengeDesc"></p><label id="challengeAnswerLabel">Ta réponse<input id="challengeAnswer" autocomplete="off" placeholder="Réponse"></label><button class="primary full" id="challengeSubmitBtn" value="default">Valider</button><p id="challengeFeedback"></p></form></dialog>
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud-auth.js"></script>
 </body>
 </html>
